@@ -8,6 +8,7 @@
 	<div class="relatives_tree_popup_header">
 		<strong class="relatives_tree_popup_title">{$relatives_tree_title}</strong>
 		<div class="relatives_tree_popup_actions">
+			{$relatives_tree_team_button}
 			<button type="button" id="relatives-tree-copy-link" class="button" data-url="{$relatives_tree_share_url}" data-copied="{$lang->relatives_tree_link_copied}">{$lang->relatives_tree_copy_link}</button>
 		</div>
 	</div>
