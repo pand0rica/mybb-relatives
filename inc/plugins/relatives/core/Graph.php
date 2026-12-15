@@ -101,11 +101,24 @@ class Relatives_Graph
     // Rechte
     // ------------------------------------------------------------------
 
-    /** Team (Moderation/Administration) darf alles im Geflecht bearbeiten. */
+    /** @var bool|null Ergebnis von is_staff(), einmal je Request */
+    private static $is_staff = null;
+
+    /**
+     * Team = Mitglied (Haupt- oder Zusatzgruppe) einer der im Setting
+     * relatives_team_groups gewaehlten Gruppen; leer = niemand. Team darf alles im
+     * Geflecht bearbeiten.
+     */
     public static function is_staff(): bool
     {
         global $mybb;
-        return !empty($mybb->usergroup['canmodcp']) || !empty($mybb->usergroup['cancp']);
+
+        if (self::$is_staff !== null) {
+            return self::$is_staff;
+        }
+        $groups = trim((string)($mybb->settings['relatives_team_groups'] ?? ''));
+        self::$is_staff = $groups !== '' && function_exists('is_member') && (bool)is_member($groups);
+        return self::$is_staff;
     }
 
     /**

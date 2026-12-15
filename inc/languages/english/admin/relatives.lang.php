@@ -220,6 +220,8 @@ $l['setting_relatives_legacy_migrated'] = 'Last legacy migration (Unix timestamp
 $l['setting_relatives_legacy_migrated_desc'] = 'Set automatically by the migration tool. 0 = never migrated. Do not change manually.';
 $l['setting_relatives_graph_merged'] = 'Shared network merged (Unix timestamp)';
 $l['setting_relatives_graph_merged_desc'] = 'Set automatically once the former per-character lists have been merged into the shared family network in the ACP. 0 = not yet. Do not change manually.';
+$l['setting_relatives_team_groups'] = 'Team groups';
+$l['setting_relatives_team_groups_desc'] = 'Members of these groups (primary or additional group) count as team: they may edit all persons and connections, manage families and open the team view from the tree popup. No selection = nobody.';
 $l['setting_relatives_family_list_guests'] = 'Family list for guests';
 $l['setting_relatives_family_list_guests_desc'] = 'May guests view the public family list (relatives.php?action=family_list)? The usergroup permission "Can view board" applies as well.';
 $l['setting_relatives_family_list_layout_template'] = 'Family list: frame template (optional)';

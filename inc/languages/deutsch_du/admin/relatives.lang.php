@@ -220,6 +220,8 @@ $l['setting_relatives_legacy_migrated'] = 'Letzte Legacy-Migration (Unix-Zeitste
 $l['setting_relatives_legacy_migrated_desc'] = 'Wird automatisch vom Migrations-Tool gesetzt. 0 = noch nie migriert. Nicht manuell ändern.';
 $l['setting_relatives_graph_merged'] = 'Gemeinsames Geflecht zusammengeführt (Unix-Zeitstempel)';
 $l['setting_relatives_graph_merged_desc'] = 'Wird automatisch gesetzt, sobald die früheren Einzel-Listen im ACP zu einem gemeinsamen Stammbaum-Geflecht zusammengeführt wurden. 0 = noch nicht. Nicht manuell ändern.';
+$l['setting_relatives_team_groups'] = 'Team-Gruppen';
+$l['setting_relatives_team_groups_desc'] = 'Mitglieder dieser Gruppen (Haupt- oder Zusatzgruppe) gelten als Team: Sie dürfen alle Personen und Verbindungen bearbeiten, Familien verwalten und im Stammbaum-Popup die Teamansicht öffnen. Keine Auswahl = niemand.';
 $l['setting_relatives_family_list_guests'] = 'Familienliste für Gäst*innen';
 $l['setting_relatives_family_list_guests_desc'] = 'Dürfen Gäst*innen die öffentliche Familienliste (relatives.php?action=family_list) sehen? Die Gruppenberechtigung „Forum ansehen“ gilt zusätzlich.';
 $l['setting_relatives_family_list_layout_template'] = 'Familienliste: Rahmen-Template (optional)';

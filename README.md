@@ -153,7 +153,7 @@ message at the bottom of the screen.
 
 **Who may edit a person?** Everyone who has the person in their list, everyone whose character
 belongs to the same family, the account of a played character (for its own node) and the team
-(moderators/admins). Everybody else sees the person but can take them over via **Add to my
+(the groups chosen under **Team groups**). Everybody else sees the person but can take them over via **Add to my
 list** in the tree.
 
 ### The family tree
@@ -355,6 +355,9 @@ A fresh installation **without** legacy tables is unlocked immediately.
   link (opens the popup) in the respective place; requires the template variables above.
 - **Current in-play year** – the year the in-play takes place in. If set, persons get a year of
   birth and their age is calculated from it; empty = the old fixed *Age* field.
+- **Team groups** – members of the selected groups (primary or additional group) count as team:
+  they may edit all persons and connections, manage families and open the *team view* from the
+  tree popup. No selection = nobody.
 - **Last legacy migration** and **Shared network merged** – set automatically, don't edit.
 
 ## For developers

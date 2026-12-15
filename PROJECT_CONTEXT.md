@@ -279,7 +279,7 @@ sagen, gilt für Verbindungen jetzt dieser Abschnitt.
   Antrags übernimmt, wird beim Abschluss nachträglich gefragt.
 - **Rechte (`Relatives_Graph::can_edit_person()`):** nicht bespielte Person → alle, die sie in
   ihrer Liste haben **oder deren Charakter derselben Familie angehört**; gespielter Charakter →
-  nur sein Account; Team (`canmodcp`/`cancp`) → alles. Familienmitglieder
+  nur sein Account; Team (Gruppen aus Setting `relatives_team_groups`, `Relatives_Graph::is_staff()`; leer = niemand) → alles. Familienmitglieder
   (`Relatives_Graph::family_memberships()`): direkt am Familien-Kasten hängende Personen, deren
   Geschwister (nicht Adoptiv-/Stiefgeschwister), alle Nachkommen davon sowie die Partner*innen
   all dieser Personen (von Partner*innen aus wird nicht weitergesucht).
@@ -532,6 +532,7 @@ Zwei Teamies haben das Plugin auf dem Testforum ausprobiert; daraus folgten dies
 | `relatives_tree_link_profile` | yesno (default 1) | Stammbaum-Link im Profil – Variable `{$relatives_tree_link}` in `member_profile` |
 | `relatives_tree_link_postbit` | yesno (default 0) | Stammbaum-Link im Postbit – Variable `{$post['relatives_tree_link']}` in `postbit`/`postbit_classic` |
 | `relatives_tree_link_memberlist` | yesno (default 0) | Stammbaum-Link in der Mitgliederliste – Variable `{$user['relatives_tree_link']}` in `memberlist_user` |
+| `relatives_team_groups` | groupselect (default leer) | Team-Gruppen (Haupt-/Zusatzgruppe, `is_member()`); leer = niemand. Steuert `Relatives_Graph::is_staff()` |
 | `relatives_inplay_year` | text (default leer) | Aktuelles Inplay-Jahr; gesetzt = Geburtsjahr statt Alter im Formular, Alter wird berechnet |
 | `relatives_family_list_guests` | yesno (default 1) | Öffentliche Familienliste (`action=family_list`) auch für Gäst*innen; „Forum ansehen" gilt zusätzlich |
 | `relatives_family_list_layout_template` | text (default leer) | Optionales Rahmen-Template für die Familienliste (z. B. `listen`) |
