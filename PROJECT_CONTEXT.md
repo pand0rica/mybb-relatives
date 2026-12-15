@@ -112,7 +112,9 @@ auf die zum gewählten Geschlecht passenden `gender`-Zeilen gefiltert:
 - **Popup-Ansicht** (`&popup=1`, Button „Stammbaum Popup" in der gemeinsamen Navigationsleiste `relatives_nav` aller UserCP-Seiten – Meine Verwandten · Familien · Stammbaum ansehen (aktiver Bereich per `relatives_nav_active` + `aria-current` markiert), als Tab-Leiste (`relatives_nav_tab`), rechts die Seitenaktion als Icon-Button (`relatives_nav_action`, Templates `relatives_icon_person_add` / `relatives_icon_family_add`, Label als Tooltip + aria-label) und ein Pop-out-Icon (Inline-SVG, Tooltip „Stammbaum als Popup öffnen"); Helfer `relatives_nav($uid, $active, …)`): Template
   `relatives_tree_popup` mit `{$headerinclude}` (Theme-CSS), aber ohne Forenheader, UserCP-Nav
   und Footer; der Viewport füllt das Fenster. Der Link ist teilbar („Link kopieren"). Für
-  alle außer dem/der Baum-Besitzer*in schreibgeschützt (`config.readOnly`, auch fürs Team);
+  alle außer dem/der Baum-Besitzer*in schreibgeschützt (`config.readOnly`, auch fürs Team); Team
+  (`Relatives_Graph::is_staff()`) sieht im Popup-Kopf den Button „In Teamansicht öffnen“ (neuer Tab,
+  normaler bearbeitbarer Baum desselben `uid`; Rückkehr nach dem Bearbeiten über `return_uid`);
   Klick auf verknüpfte Charaktere bleibt im Popup. **Gäst*innen dürfen das Popup sehen,
   inklusive geheimer Verbindungen (bestätigte User-Entscheidung)** – es ist die einzige
   Ausnahme von der Login-Pflicht in `relatives.php` (nur `action=tree&popup=1` samt

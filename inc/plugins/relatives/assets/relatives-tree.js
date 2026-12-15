@@ -1624,7 +1624,8 @@
 
 	function fullEditUrl(personId) {
 		return "relatives.php?action=edit&id=" + encodeURIComponent(personId)
-			+ "&return=" + (config.popup ? "tree_popup" : "tree");
+			+ "&return=" + (config.popup ? "tree_popup" : "tree")
+			+ (!config.popup && config.rootUid !== config.viewerUid ? "&return_uid=" + encodeURIComponent(config.rootUid) : "");
 	}
 
 	/**

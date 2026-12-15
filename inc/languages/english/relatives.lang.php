@@ -30,6 +30,7 @@ $l['relatives_tree_empty_other'] = "Nobody has been added to this family tree ye
 $l['relatives_tree_popup'] = "Open family tree as popup";
 $l['relatives_tree_link'] = "Family tree";
 $l['relatives_tree_copy_link'] = "Copy link";
+$l['relatives_tree_team_view'] = "Open in team view";
 $l['relatives_tree_link_copied'] = "Link copied";
 $l['relatives_tree_hint_read_only'] = "Drag to pan, scroll to zoom. Click a card to see its details.";
 $l['relatives_tree_legend_self'] = "You";

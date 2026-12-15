@@ -21,6 +21,7 @@
 		<input type="hidden" name="id" value="{$relatives_form_id}" />
 		<input type="hidden" name="my_post_key" value="{$mybb->post_code}" />
 		<input type="hidden" name="return" value="{$relatives_form_return}" />
+		<input type="hidden" name="return_uid" value="{$relatives_form_return_uid}" />
 		{$relatives_form_shared_note}
 
 		<div class="relatives_field">

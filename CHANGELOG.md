@@ -6,6 +6,9 @@ All notable changes to this plugin are documented here. Format based on
 
 ## [Unreleased]
 
+### Added
+- **"Open in team view" button in the tree popup** for staff (moderators/admins): opens the normal, editable tree of the same character, where every person offers "Edit person". After saving, staff return to that tree instead of their own.
+
 ### Fixed
 - **UserCP menu icon follows the link colour.** The icon is an inline SVG using `currentColor` instead of a fixed grey background image.
 

@@ -198,7 +198,9 @@ function relatives_form_return_url(): string
 
     switch ($mybb->get_input('return')) {
         case 'tree':
-            return 'relatives.php?action=tree';
+            // Team editing someone else's tree comes back to that tree, not to their own.
+            $return_uid = $mybb->get_input('return_uid', MyBB::INPUT_INT);
+            return 'relatives.php?action=tree' . ($return_uid > 0 ? '&uid=' . $return_uid : '');
         case 'tree_popup':
             return 'relatives.php?action=tree&popup=1';
         default:
@@ -1144,6 +1146,7 @@ if ($action === 'add' || $action === 'edit') {
     $relatives_form_self_name = relatives_person_name($my_account_person);
     $relatives_form_self_name = htmlspecialchars_uni($relatives_form_self_name !== '' ? $relatives_form_self_name : $lang->relatives_relation_sentence_self);
     $relatives_form_return = in_array($mybb->get_input('return'), ['tree', 'tree_popup'], true) ? $mybb->get_input('return') : '';
+    $relatives_form_return_uid = $mybb->get_input('return_uid', MyBB::INPUT_INT) > 0 ? $mybb->get_input('return_uid', MyBB::INPUT_INT) : '';
     $relatives_cancel_form = relatives_nav_form(relatives_form_return_url(), 'relatives_cancel_form');
     $anchor_persons = [];
     $anchor_seen = [];
@@ -2181,6 +2184,12 @@ if ($action === 'tree') {
     // ohnehin eigenstaendig; readOnly blendet nur die Bearbeiten-Wege im Skript aus.
     $is_popup = $mybb->get_input('popup', MyBB::INPUT_INT) === 1;
     $is_read_only = $is_popup && $uid !== $my_uid;
+    // Team members get a way from the read-only popup into the editable normal view.
+    $relatives_tree_team_button = '';
+    if ($is_popup && Relatives_Graph::is_staff()) {
+        $relatives_tree_team_button = '<a class="button" href="relatives.php?action=tree&amp;uid=' . $uid . '" target="_blank" rel="noopener">'
+            . htmlspecialchars_uni($lang->relatives_tree_team_view) . '</a>';
+    }
     // Only your own tree counts as "your" section; someone else's tree is not.
     $relatives_nav = relatives_nav($uid, $uid === $my_uid ? 'tree' : '');
     $relatives_tree_share_url = htmlspecialchars_uni($mybb->settings['bburl'] . '/relatives.php?action=tree&uid=' . $uid . '&popup=1');

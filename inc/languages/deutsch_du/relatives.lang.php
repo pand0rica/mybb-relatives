@@ -30,6 +30,7 @@ $l['relatives_tree_empty_other'] = "In diesem Stammbaum ist noch niemand eingetr
 $l['relatives_tree_popup'] = "Stammbaum als Popup öffnen";
 $l['relatives_tree_link'] = "Stammbaum";
 $l['relatives_tree_copy_link'] = "Link kopieren";
+$l['relatives_tree_team_view'] = "In Teamansicht öffnen";
 $l['relatives_tree_link_copied'] = "Link kopiert";
 $l['relatives_tree_hint_read_only'] = "Zum Verschieben ziehen, zum Zoomen scrollen. Klick auf einen Kasten zeigt die Details.";
 $l['relatives_tree_legend_self'] = "Du";
