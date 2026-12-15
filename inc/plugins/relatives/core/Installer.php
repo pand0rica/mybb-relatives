@@ -681,6 +681,14 @@ class Relatives_Installer
                 'value'       => '',
                 'disporder'   => 13,
             ],
+            [
+                'name'        => 'relatives_team_groups',
+                'title'       => 'Team-Gruppen',
+                'description' => 'Mitglieder dieser Gruppen (Haupt- oder Zusatzgruppe) gelten als Team: Sie duerfen alle Personen und Verbindungen bearbeiten, Familien verwalten und im Stammbaum-Popup die Teamansicht oeffnen. Keine Auswahl = niemand.',
+                'optionscode' => 'groupselect',
+                'value'       => '',
+                'disporder'   => 14,
+            ],
         ];
 
         // Aufraeumen: Setting aus einem kurzlebigen Entwicklungsstand.

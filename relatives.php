@@ -1384,7 +1384,7 @@ if ($action === 'link_accept' || $action === 'link_decline') {
 /**
  * Familien-Kaesten sind forumsweit geteilt und haengen in fremden Stammbaeumen --
  * loeschen duerfen sie deshalb nur die Person, die sie angelegt hat, und das
- * Moderationsteam. Anlegen und Zuordnen darf jede*r.
+ * Team (Setting relatives_team_groups). Anlegen und Zuordnen darf jede*r.
  */
 function relatives_can_manage_family(array $family): bool
 {
@@ -1393,8 +1393,7 @@ function relatives_can_manage_family(array $family): bool
         return false;
     }
     return (int)$family['created_by'] === (int)$mybb->user['uid']
-        || !empty($mybb->usergroup['canmodcp'])
-        || !empty($mybb->usergroup['cancp']);
+        || Relatives_Graph::is_staff();
 }
 
 /**
