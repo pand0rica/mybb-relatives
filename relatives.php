@@ -868,6 +868,7 @@ if ($action === 'add' || $action === 'edit') {
         verify_post_check($mybb->get_input('my_post_key'));
 
         $name = trim($mybb->get_input('name'));
+        $birth_name = trim($mybb->get_input('birth_name'));
         $gender = $mybb->get_input('gender', MyBB::INPUT_INT);
         if (!in_array($gender, [-1, 0, 1, 2], true)) {
             $gender = -1;
@@ -950,6 +951,9 @@ if ($action === 'add' || $action === 'edit') {
         // Stammdaten (gelten fuer alle Besitzer*innen der Person) ...
         $person_data = [
             'name'               => $name,
+            // Optional: only shown in the tree when set (relatives without a family
+            // parent otherwise hide their maiden name).
+            'birth_name'         => $birth_name !== '' ? mb_substr($birth_name, 0, 255) : null,
             'gender'             => $gender,
             'age'                => $age,
             'origin'             => $origin !== '' ? $origin : null,
@@ -1109,6 +1113,7 @@ if ($action === 'add' || $action === 'edit') {
     $relatives_form_action = $is_edit ? 'edit' : 'add';
     $relatives_form_id = $is_edit ? (int)$existing['id'] : 0;
     $relatives_form_name = htmlspecialchars_uni($is_edit ? $existing['name'] : '');
+    $relatives_form_birth_name = htmlspecialchars_uni($is_edit ? (string)($existing['birth_name'] ?? '') : '');
     $form_inplay_year = Relatives_Database::inplay_year();
     if ($form_inplay_year !== null) {
         $form_birth_year = $is_edit && isset($existing['birth_year']) && $existing['birth_year'] !== null ? (int)$existing['birth_year'] : '';
@@ -2230,7 +2235,9 @@ if ($action === 'tree') {
         'add_relative_of_note'     => $lang->relatives_add_relative_of_note,
         'edit_person'               => $lang->relatives_edit_person_title,
         'field_name'                => $lang->relatives_field_name,
-        'field_gender'               => $lang->relatives_field_gender,
+        'field_birth_name'          => $lang->relatives_field_birth_name,
+        'birth_name_prefix'         => $lang->relatives_birth_name_prefix,
+        'field_gender'              => $lang->relatives_field_gender,
         'field_relationship'        => $lang->relatives_field_relationship,
         'field_relationship_custom' => $lang->relatives_field_relationship_custom,
         'field_age'                  => $lang->relatives_field_age,

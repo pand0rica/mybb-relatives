@@ -267,6 +267,21 @@
 	overflow: hidden;
 }
 
+/* Birth name: with it the name clamps to one line (fixed node height). */
+.relatives_tree_node.relatives-node-has-birthname .relatives_tree_node_name {
+	-webkit-line-clamp: 1;
+}
+
+.relatives_tree_node_birthname {
+	font-size: 0.74em;
+	line-height: 1.25;
+	font-style: italic;
+	color: var(--relatives-text-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
 .relatives_tree_node_relationship {
 	font-size: 0.78em;
 	line-height: 1.3;

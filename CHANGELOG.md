@@ -7,6 +7,7 @@ All notable changes to this plugin are documented here. Format based on
 ## [Unreleased]
 
 ### Added
+- **Optional "Birth name" field** for persons (person form and quick-add panel in the tree). When set, the tree shows it as a small "née …" line below the name, so the birth name is visible even for relatives without a family as direct parent. Existing installations get the new column automatically on re-activation.
 - **Setting "Team groups"** (group select): the selected groups (primary or additional group) count as team for editing all persons, managing families and the team view. Empty = nobody. Replaces the former check for moderator/admin CP permissions.
 - **"Open in team view" button in the tree popup** for staff (moderators/admins): opens the normal, editable tree of the same character, where every person offers "Edit person". After saving, staff return to that tree instead of their own.
 
