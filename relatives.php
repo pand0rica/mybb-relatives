@@ -507,6 +507,10 @@ function relatives_collect_relations(
                     : $lang->relatives_error_relationship_gender_mismatch);
             }
             $type_id_final = $type_id;
+            // Optionale genaue Bezeichnung -- nur beim Sammelbegriff "entfernte*r Verwandte*r".
+            if ($custom_label !== '' && Relatives_RelationshipTypes::allows_detail_label((string)$type['concept_key'])) {
+                $custom_label_final = mb_substr($custom_label, 0, 255);
+            }
         } else {
             if ($custom_label === '') {
                 relatives_error_response($lang->relatives_error_custom_label_required);
@@ -765,14 +769,17 @@ if ($action === 'relation_edit') {
         if ((int)$type['gender'] !== Relatives_RelationshipTypes::map_person_gender_to_label_gender((int)$subject['gender'])) {
             relatives_error_response($lang->relatives_error_existing_gender_mismatch);
         }
-        $custom_label = '';
+        // Mit Grad bleibt der Freitext nur beim Sammelbegriff "entfernte*r Verwandte*r".
+        if (!Relatives_RelationshipTypes::allows_detail_label((string)$type['concept_key'])) {
+            $custom_label = '';
+        }
     } elseif ($custom_label === '') {
         relatives_error_response($lang->relatives_error_custom_label_required);
     }
 
     $changes = [
         'relationship_type_id'      => $type !== null ? (int)$type['id'] : null,
-        'relationship_custom_label' => $type !== null ? null : mb_substr($custom_label, 0, 255),
+        'relationship_custom_label' => $custom_label === '' ? null : mb_substr($custom_label, 0, 255),
     ];
     $anchor_id = (int)($relation['related_to_person_id'] ?? 0);
 
@@ -2240,7 +2247,8 @@ if ($action === 'tree') {
         'field_gender'              => $lang->relatives_field_gender,
         'field_relationship'        => $lang->relatives_field_relationship,
         'field_relationship_custom' => $lang->relatives_field_relationship_custom,
-        'field_age'                  => $lang->relatives_field_age,
+        'field_relationship_detail' => $lang->relatives_field_relationship_detail,
+        'field_age'=> $lang->relatives_field_age,
         'field_birth_year'           => $lang->relatives_field_birth_year,
         'field_job'                  => $lang->relatives_field_job,
         'quick_add_more_hint'        => $lang->relatives_quick_add_more_hint,

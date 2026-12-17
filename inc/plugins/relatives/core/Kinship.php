@@ -435,22 +435,34 @@ class Relatives_Kinship
      * in beiden Richtungen: "Oliver ist Onkel von Megan" genauso wie "Megan ist
      * Nichte von Oliver" (dann gilt fuer Oliver das Gegenkonzept).
      *
-     * @return array ['direct' => key => concept, 'custom' => key => label]
+     * 'detail' ist die optionale genaue Bezeichnung zu "entfernte*r Verwandte*r"
+     * ("Cousin dritten Grades"); sie ersetzt nur die Anzeige, der Grad bleibt.
+     *
+     * @return array ['direct' => key => concept, 'custom' => key => label, 'detail' => key => label]
      */
     public static function direct_statements(array $graph, string $root_key): array
     {
-        $result = ['direct' => [], 'custom' => []];
+        $result = ['direct' => [], 'custom' => [], 'detail' => []];
         foreach ($graph['edges'] as [$subject, $anchor, $concept, $custom]) {
             if ($anchor === $root_key) {
                 if ($concept !== null && $concept !== '') {
-                    $result['direct'][$subject] = $result['direct'][$subject] ?? $concept;
+                    if (!isset($result['direct'][$subject])) {
+                        $result['direct'][$subject] = $concept;
+                        if ($custom !== '' && Relatives_RelationshipTypes::allows_detail_label($concept)) {
+                            $result['detail'][$subject] = $custom;
+                        }
+                    }
                 } elseif ($custom !== '') {
                     $result['custom'][$subject] = $result['custom'][$subject] ?? $custom;
                 }
             } elseif ($subject === $root_key && strpos($anchor, 'p:') === 0) {
                 $inverse = self::inverse_concept($concept);
-                if ($inverse !== null) {
-                    $result['direct'][$anchor] = $result['direct'][$anchor] ?? $inverse;
+                if ($inverse !== null && !isset($result['direct'][$anchor])) {
+                    $result['direct'][$anchor] = $inverse;
+                    // Symmetrisch: "A ist entfernte*r Verwandte*r von B" gilt auch umgekehrt.
+                    if ($custom !== '' && Relatives_RelationshipTypes::allows_detail_label($inverse)) {
+                        $result['detail'][$anchor] = $custom;
+                    }
                 }
             }
         }
@@ -655,7 +667,13 @@ class Relatives_Kinship
 
         // 1. Was direkt zwischen Wurzel und Person eingetragen wurde, gilt.
         if (isset($statements['direct'][$key])) {
-            return self::finish($statements['direct'][$key], self::CATEGORY_EXACT, null, null, $gender);
+            $result = self::finish($statements['direct'][$key], self::CATEGORY_EXACT, null, null, $gender);
+            // Optionale genaue Bezeichnung statt "entfernte*r Verwandte*r"; Konzept und
+            // Kategorie bleiben (Sortierung, Linie).
+            if (isset($statements['detail'][$key]) && $result['label'] !== null) {
+                $result['label'] = $statements['detail'][$key];
+            }
+            return $result;
         }
         if (isset($statements['custom'][$key])) {
             return ['concept_key' => null, 'label' => $statements['custom'][$key], 'category' => self::CATEGORY_CUSTOM, 'up' => null, 'down' => null, 'via_person_id' => null];
@@ -733,6 +751,9 @@ class Relatives_Kinship
             if ($own_concept !== null && $own_concept !== '') {
                 $row = self::label_row($own_concept, $gender);
                 $label = $row !== null ? (string)$row['label'] : null;
+                if ($label !== null && $custom !== '' && Relatives_RelationshipTypes::allows_detail_label($own_concept)) {
+                    $label = $custom;
+                }
             } elseif ($subject === $key && $custom !== '') {
                 $label = $custom;
             }

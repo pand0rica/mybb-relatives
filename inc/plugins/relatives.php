@@ -347,6 +347,11 @@ function relatives_get_relationship_label(array $person): string
     if (!empty($person['relationship_type_id'])) {
         $type = Relatives_RelationshipTypes::get_by_id((int)$person['relationship_type_id']);
         if ($type !== null) {
+            // Optionale genaue Bezeichnung bei "entfernte*r Verwandte*r" hat Vorrang.
+            if (!empty($person['relationship_custom_label'])
+                && Relatives_RelationshipTypes::allows_detail_label((string)($type['concept_key'] ?? ''))) {
+                return (string)$person['relationship_custom_label'];
+            }
             return (string)$type['label'];
         }
     }

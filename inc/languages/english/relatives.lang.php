@@ -68,6 +68,7 @@ $l['relatives_birth_name_prefix'] = "née";
 $l['relatives_field_gender'] = "Gender";
 $l['relatives_field_relationship'] = "Relationship";
 $l['relatives_field_relationship_custom'] = "Custom relationship label";
+$l['relatives_field_relationship_detail'] = "Exact label (optional)";
 $l['relatives_field_age'] = "Age";
 $l['relatives_field_birth_year'] = "Year of birth";
 $l['relatives_field_job'] = "Occupation";

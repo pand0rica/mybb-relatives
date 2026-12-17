@@ -210,6 +210,20 @@ $rgraph = Relatives_Kinship::structure_from(persons([$d['oliver'], $d['ethan'], 
 check('Megan als Nichte von Oliver: Oliver ist direkt Onkel', 'aunt_uncle', Relatives_Kinship::direct_statements($rgraph, 'p:' . $megan)['direct']['p:' . $d['oliver']] ?? null);
 check('... und Ethan damit Cousin', 'cousin', concept_of(Relatives_Kinship::blood_degrees($rgraph, 'p:' . $megan), $d['ethan']));
 
+// Optionale genaue Bezeichnung zu "entfernte*r Verwandte*r": nur dort, in beiden Richtungen.
+$types[++$type_id] = ['concept' => 'distant_relative', 'offset' => 0, 'label' => 'distant_relative', 'line_style' => 'dotted'];
+$detail_rows = [
+    ['person_id' => 1, 'related_to_person_id' => $megan, 'related_to_family_id' => null, 'relationship_type_id' => $type_id, 'relationship_custom_label' => 'Cousin dritten Grades'],
+    ['person_id' => $megan, 'related_to_person_id' => 2, 'related_to_family_id' => null, 'relationship_type_id' => $type_id, 'relationship_custom_label' => 'Grossnichte zweiten Grades'],
+    ['person_id' => 3, 'related_to_person_id' => $megan, 'related_to_family_id' => null, 'relationship_type_id' => $type_of('cousin'), 'relationship_custom_label' => 'ignoriert'],
+];
+$detail_graph = Relatives_Kinship::structure_from(persons([1, 2, 3, $megan]), $detail_rows, $types);
+$detail = Relatives_Kinship::direct_statements($detail_graph, 'p:' . $megan);
+check('Detail: Text bei entfernte*r Verwandte*r', 'Cousin dritten Grades', $detail['detail']['p:1'] ?? null);
+check('Detail: gilt auch in Gegenrichtung', 'Grossnichte zweiten Grades', $detail['detail']['p:2'] ?? null);
+check('Detail: andere Grade ignorieren den Text', false, isset($detail['detail']['p:3']));
+check('Detail: Grad bleibt gespeichert', 'distant_relative', $detail['direct']['p:1'] ?? null);
+
 check('degree_for_concept(aunt_uncle)', [2, 1], Relatives_Kinship::degree_for_concept('aunt_uncle'));
 check('Sammelbegriff hat keine Koordinate', null, Relatives_Kinship::degree_for_concept('distant_relative'));
 

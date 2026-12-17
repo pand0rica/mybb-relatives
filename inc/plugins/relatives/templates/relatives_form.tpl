@@ -146,7 +146,7 @@
 			<select data-role="type"><option value="">{$lang->relatives_relationship_other}</option></select>
 		</div>
 		<div class="relatives_field" data-role="custom-wrap">
-			<label>{$lang->relatives_field_relationship_custom}</label>
+			<label data-role="custom-label" data-label-custom="{$lang->relatives_field_relationship_custom}" data-label-detail="{$lang->relatives_field_relationship_detail}">{$lang->relatives_field_relationship_custom}</label>
 			<input type="text" maxlength="255" data-role="custom" />
 		</div>
 		<p class="relatives_relation_sentence" data-role="sentence"></p>
@@ -277,9 +277,20 @@
 		toggleCustom(row);
 	}
 
+	// Only the collective degree "entfernte*r Verwandte*r" takes an optional exact label
+	// next to the degree; every other degree ignores the text field.
+	function allowsDetail(typeId) {
+		var found = allTypes.filter(function (type) { return String(type.id) === String(typeId); })[0];
+		return !!found && found.concept_key === "distant_relative";
+	}
+
 	function toggleCustom(row) {
 		var typeSelect = row.querySelector('[data-role="type"]');
-		row.querySelector('[data-role="custom-wrap"]').style.display = typeSelect.value === "" ? "" : "none";
+		var noType = typeSelect.value === "";
+		var detail = !noType && allowsDetail(typeSelect.value);
+		var label = row.querySelector('[data-role="custom-label"]');
+		label.textContent = label.getAttribute(detail ? "data-label-detail" : "data-label-custom");
+		row.querySelector('[data-role="custom-wrap"]').style.display = (noType || detail) ? "" : "none";
 	}
 
 	// "Finian Hari ist Sohn von Rian MacCrea." -- makes the direction of each connection
@@ -294,9 +305,10 @@
 		var typeSelect = row.querySelector('[data-role="type"]');
 		var anchor = row.querySelector('[data-role="anchor"]');
 		var subject = (nameInput && nameInput.value.trim()) || container.getAttribute("data-sentence-subject") || "";
+		var customText = row.querySelector('[data-role="custom"]').value.trim();
 		var degree = typeSelect.value !== ""
-			? typeSelect.options[typeSelect.selectedIndex].textContent
-			: row.querySelector('[data-role="custom"]').value.trim();
+			? ((customText && allowsDetail(typeSelect.value)) ? customText : typeSelect.options[typeSelect.selectedIndex].textContent)
+			: customText;
 		if (!degree) {
 			sentence.textContent = "";
 			sentence.style.display = "none";

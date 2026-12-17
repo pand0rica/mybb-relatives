@@ -68,6 +68,7 @@ $l['relatives_birth_name_prefix'] = "geb.";
 $l['relatives_field_gender'] = "Geschlecht";
 $l['relatives_field_relationship'] = "Verwandtschaftsgrad";
 $l['relatives_field_relationship_custom'] = "Freie Bezeichnung";
+$l['relatives_field_relationship_detail'] = "Genaue Bezeichnung (optional)";
 $l['relatives_field_age'] = "Alter";
 $l['relatives_field_birth_year'] = "Geburtsjahr";
 $l['relatives_field_job'] = "Beruf";
