@@ -608,7 +608,10 @@ class Relatives_TreeBuilder
                 'anchor'  => $anchor,
                 'concept' => $type !== null ? $type['concept'] : null,
                 'offset'  => $type !== null ? $type['offset'] : 0,
-                'label'   => $type !== null ? $type['label'] : (self::is_family_membership($relation, $type)
+                'label'   => $type !== null ? (trim((string)($relation['relationship_custom_label'] ?? '')) !== ''
+                        && Relatives_RelationshipTypes::allows_detail_label($type['concept'])
+                    ? trim((string)$relation['relationship_custom_label'])
+                    : $type['label']) : (self::is_family_membership($relation, $type)
                     ? self::family_member_label()
                     : (string)($relation['relationship_custom_label'] ?? '')),
                 'style'   => $type !== null ? Relatives_RelationshipTypes::sanitize_line_style((string)$type['line_style']) : 'solid',

@@ -297,6 +297,16 @@ class Relatives_RelationshipTypes
         return $labels;
     }
 
+    /**
+     * Gibt es zu diesem Grad eine optionale freie Zusatzbezeichnung? Nur beim Sammelbegriff
+     * "entfernte*r Verwandte*r": dort ersetzt der Text die vage Anzeige durch die genaue
+     * Bezeichnung ("Cousin dritten Grades"). Der Grad bleibt gespeichert (Linie, Sortierung).
+     */
+    public static function allows_detail_label(?string $concept): bool
+    {
+        return $concept === 'distant_relative';
+    }
+
     public static function get_all(bool $active_only = true): array
     {
         global $db;

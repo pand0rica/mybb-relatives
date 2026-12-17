@@ -218,6 +218,10 @@ class Relatives_RelationRequests
         $anchor = Relatives_Database::get_person((int)$request['related_to_person_id']);
         $type = !empty($request['relationship_type_id']) ? Relatives_RelationshipTypes::get_by_id((int)$request['relationship_type_id']) : null;
         $degree = $type !== null ? (string)$type['label'] : (string)($request['relationship_custom_label'] ?? '');
+        if ($type !== null && trim((string)($request['relationship_custom_label'] ?? '')) !== ''
+            && Relatives_RelationshipTypes::allows_detail_label((string)$type['concept_key'])) {
+            $degree = trim((string)$request['relationship_custom_label']);
+        }
         return $lang->sprintf($lang->relatives_relation_statement, $subject_name, $degree, $anchor !== null ? (string)$anchor['name'] : '?');
     }
 

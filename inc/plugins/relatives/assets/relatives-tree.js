@@ -1714,6 +1714,28 @@
 
 		rebuildRelationshipOptions(relSelect, genderSelect.value, null);
 
+		// The text field is the free label for "Sonstige Verbindung" and the optional exact
+		// label for the collective degree "entfernte*r Verwandte*r"; other degrees ignore it.
+		var customLabelText = customLabelInput.parentNode.querySelector("label");
+		function selectedConcept() {
+			for (var c = 0; c < relationshipTypes.length; c++) {
+				if (String(relationshipTypes[c].id) === String(relSelect.value)) { return relationshipTypes[c].concept_key; }
+			}
+			return "";
+		}
+		function toggleCustomLabel() {
+			var detail = relSelect.value !== "" && selectedConcept() === "distant_relative";
+			customLabelInput.parentNode.style.display = (relSelect.value === "" || detail) ? "" : "none";
+			if (customLabelText) {
+				customLabelText.textContent = detail
+					? t("field_relationship_detail", "Genaue Bezeichnung (optional)")
+					: t("field_relationship_custom", "Freie Bezeichnung");
+			}
+		}
+		relSelect.addEventListener("change", toggleCustomLabel);
+		genderSelect.addEventListener("change", toggleCustomLabel);
+		toggleCustomLabel();
+
 		// "Finian Hari ist Sohn von Rian MacCrea." -- spells out the direction of the
 		// connection, which the bare "Verwandtschaftsgrad" field does not.
 		var sentence = document.createElement("p");
@@ -1726,9 +1748,10 @@
 			return own ? own.name : t("relation_sentence_self", "deinem Charakter");
 		}
 		function updateSentence() {
+			var detailText = customLabelInput.value.trim();
 			var degree = relSelect.value !== ""
-				? relSelect.options[relSelect.selectedIndex].textContent
-				: customLabelInput.value.trim();
+				? ((detailText && selectedConcept() === "distant_relative") ? detailText : relSelect.options[relSelect.selectedIndex].textContent)
+				: detailText;
 			if (!degree) {
 				sentence.style.display = "none";
 				return;
