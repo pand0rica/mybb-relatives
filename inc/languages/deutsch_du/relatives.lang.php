@@ -62,6 +62,9 @@ $l['relatives_shared_note'] = 'Weitere Charaktere mit dieser Person: %d. Alle An
 
 // Formularfelder
 $l['relatives_field_name'] = "Name";
+$l['relatives_field_birth_name'] = "Geburtsname (optional)";
+$l['relatives_field_birth_name_hint'] = "Nur ausfüllen, wenn er vom Namen abweicht. Er wird im Stammbaum unter dem Namen angezeigt.";
+$l['relatives_birth_name_prefix'] = "geb.";
 $l['relatives_field_gender'] = "Geschlecht";
 $l['relatives_field_relationship'] = "Verwandtschaftsgrad";
 $l['relatives_field_relationship_custom'] = "Freie Bezeichnung";

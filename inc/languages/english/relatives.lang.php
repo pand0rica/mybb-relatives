@@ -62,6 +62,9 @@ $l['relatives_shared_note'] = 'Other characters with this person: %d. All detail
 
 // Form fields
 $l['relatives_field_name'] = "Name";
+$l['relatives_field_birth_name'] = "Birth name (optional)";
+$l['relatives_field_birth_name_hint'] = "Only fill in if it differs from the name. It is shown below the name in the family tree.";
+$l['relatives_birth_name_prefix'] = "née";
 $l['relatives_field_gender'] = "Gender";
 $l['relatives_field_relationship'] = "Relationship";
 $l['relatives_field_relationship_custom'] = "Custom relationship label";

@@ -30,6 +30,12 @@
 		</div>
 
 		<div class="relatives_field">
+			<label for="relatives_birth_name">{$lang->relatives_field_birth_name}</label>
+			<input type="text" id="relatives_birth_name" name="birth_name" maxlength="255" value="{$relatives_form_birth_name}" />
+			<p class="relatives_hint">{$lang->relatives_field_birth_name_hint}</p>
+		</div>
+
+		<div class="relatives_field">
 			<label for="relatives_gender">{$lang->relatives_field_gender}</label>
 			<select id="relatives_gender" name="gender">
 				{$relatives_form_gender_options}

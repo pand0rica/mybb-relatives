@@ -84,6 +84,8 @@ the pop-out icon opens your tree in its own window.
 - **Family** – assign the person to one or more families from the family overview, no
   relationship degree needed. With **Show family as parents** the family box takes the place of
   the parents in the tree; without it the person simply belongs to the family.
+- **Birth name** (optional, directly below the name) – only fill it in if it differs from the
+  name. It is shown as a small "née …" line below the name in the tree.
 - **Optional details**, in this order:
   - **Description of the person**
   - **Year of birth** (or **Age** if no in-play year is set) – with a year of birth the form

@@ -45,6 +45,7 @@ class Relatives_Installer
         $db->query("CREATE TABLE IF NOT EXISTS `" . TABLE_PREFIX . "relatives_persons` (
             `id` INT(11) NOT NULL AUTO_INCREMENT,
             `name` VARCHAR(255) NOT NULL DEFAULT '',
+            `birth_name` VARCHAR(255) DEFAULT NULL,
             `gender` TINYINT(2) NOT NULL DEFAULT -1,
             `age` INT(11) DEFAULT NULL,
             `birth_year` INT(11) DEFAULT NULL,
@@ -389,6 +390,7 @@ class Relatives_Installer
 
         $columns = [
             'relatives_persons' => [
+                'birth_name'  => "ADD COLUMN `birth_name` VARCHAR(255) DEFAULT NULL AFTER `name`",
                 'is_deceased' => "ADD COLUMN `is_deceased` TINYINT(1) NOT NULL DEFAULT 0",
                 'death_note'  => "ADD COLUMN `death_note` VARCHAR(64) DEFAULT NULL",
                 'birth_year'  => "ADD COLUMN `birth_year` INT(11) DEFAULT NULL",

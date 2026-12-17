@@ -1047,7 +1047,7 @@ class Relatives_Database
         if (array_key_exists('birth_year', $data)) {
             $row['birth_year'] = $data['birth_year'] === null || $data['birth_year'] === '' ? null : (int)$data['birth_year'];
         }
-        foreach (['origin', 'avatar', 'description', 'wanted_thread_link', 'death_note', 'legacy_source'] as $field) {
+        foreach (['origin', 'avatar', 'description', 'wanted_thread_link', 'death_note', 'birth_name', 'legacy_source'] as $field) {
             if (array_key_exists($field, $data)) {
                 $row[$field] = $data[$field] === null ? null : $db->escape_string(Relatives_Text::encode_4byte((string)$data[$field]));
             }

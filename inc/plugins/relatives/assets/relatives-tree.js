@@ -716,6 +716,16 @@
 			nameEl.textContent = node.name;
 
 			var relEl = document.createElement("span");
+			// Birth name as its own small line below the name; the name then clamps
+			// to one line so the fixed node height still fits.
+			if (node.birth_name) {
+				el.classList.add("relatives-node-has-birthname");
+				var birthEl = document.createElement("span");
+				birthEl.className = "relatives_tree_node_birthname";
+				birthEl.textContent = t("birth_name_prefix", "geb.") + " " + node.birth_name;
+				body.appendChild(birthEl);
+				el.title = node.name + " (" + birthEl.textContent + ")";
+			}
 			relEl.className = "relatives_tree_node_relationship";
 			relEl.textContent = relationshipLabel(node);
 			if (node.is_deceased && node.death_note) {
@@ -1413,6 +1423,13 @@
 		panel.innerHTML = "";
 		panel.appendChild(panelHeader(node.name));
 
+		if (node.birth_name) {
+			var birth = document.createElement("p");
+			birth.className = "relatives_tree_panel_note";
+			birth.textContent = t("birth_name_prefix", "geb.") + " " + node.birth_name;
+			panel.appendChild(birth);
+		}
+
 		var rel = document.createElement("p");
 		rel.className = "relatives_tree_panel_lead";
 		rel.textContent = relationshipLabel(node);
@@ -1656,6 +1673,7 @@
 		var form = document.createElement("form");
 
 		var nameInput = labeledInput(form, "text", t("field_name", "Name"), "");
+		var birthNameInput = labeledInput(form, "text", t("field_birth_name", "Geburtsname (optional)"), "");
 		var genderSelect = labeledSelect(form, t("field_gender", "Geschlecht"), [
 			["-1", t("gender_any", "egal")],
 			["0", t("gender_male", "maennlich")],
@@ -1782,6 +1800,7 @@
 			payload.append("my_post_key", config.postCode || "");
 			payload.append("ajax", "1");
 			payload.append("name", nameInput.value);
+			payload.append("birth_name", birthNameInput.value);
 			payload.append("gender", genderSelect.value);
 			payload.append("relationship_type_id", relSelect.value);
 			payload.append("relationship_custom_label", customLabelInput.value);
