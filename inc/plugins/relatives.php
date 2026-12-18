@@ -120,9 +120,10 @@ $plugins->add_hook("jobliste_resolve_entity_label", "relatives_resolve_jobliste_
  */
 function relatives_handle_member_profile(): void
 {
-    global $mybb, $db, $templates, $lang, $plugins, $memprofile, $relatives_wanted_box, $relatives_tree_link;
+    global $mybb, $db, $templates, $lang, $plugins, $memprofile, $relatives_wanted_box, $relatives_tree_link, $relatives_tree_icon;
 
     $relatives_tree_link = '';
+    $relatives_tree_icon = '';
     if (empty($mybb->settings['relatives_enabled'])) {
         return;
     }
@@ -133,6 +134,9 @@ function relatives_handle_member_profile(): void
     if (!empty($mybb->settings['relatives_tree_link_profile'])) {
         $relatives_tree_link = relatives_tree_link_html((int)$memprofile['uid'], (string)$memprofile['username']);
     }
+
+    // h4w: Icon-Variante ({$relatives_tree_icon}) fuer die Linkleiste im Profil -- leer ohne Stammbaum.
+    $relatives_tree_icon = relatives_tree_icon_html((int)$memprofile['uid'], (string)$memprofile['username']);
 
     $relatives_wanted_box = '';
     $owner_uid = (int)$memprofile['uid'];
@@ -288,6 +292,23 @@ function relatives_tree_link_html(int $uid, string $username): string
         // relatives_tree_title_for uses %s (shared with the tree page title), not {1}.
         sprintf($lang->relatives_tree_title_for, $username),
         htmlspecialchars_uni($lang->relatives_tree_link)
+    );
+}
+
+/** Wie relatives_tree_link_html(), aber als Sitemap-Icon (Font Awesome) -- leer ohne Stammbaum. */
+function relatives_tree_icon_html(int $uid, string $username): string
+{
+    global $lang;
+
+    if ($uid <= 0 || !Relatives_Graph::is_merged() || !isset(relatives_uids_with_tree()[$uid])) {
+        return '';
+    }
+    $lang->load('relatives');
+    return relatives_tree_popup_link(
+        $uid,
+        sprintf($lang->relatives_tree_title_for, $username),
+        '<i class="fa-solid fa-sitemap"></i>',
+        'relatives_tree_icon'
     );
 }
 
